@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UX User Flow Diagram: Times Now News</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons for visual indicators -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Figtree', 'sans-serif'],
+                        heading: ['"DM Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        ux: {
+                            bg: '#f8fafc',
+                            sidebar: '#020617', // Deeper, more premium slate
+                            start: '#8b5cf6', // Violet
+                            action: '#3b82f6', // Blue
+                            decision: '#f59e0b', // Amber
+                            system: '#10b981', // Emerald
+                            end: '#64748b' // Slate
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #fbfcfd;
+            color: #334155;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Typography overrides for premium feel */
+        h1, h2, h3, h4, h5, h6, .font-bold {
+            font-family: 'DM Sans', sans-serif;
+            letter-spacing: -0.02em;
+            color: #0f172a;
+        }
+
+        /* Premium Shadow Enhancements */
+        .shadow-sm {
+            box-shadow: 0 4px 24px -6px rgba(0, 0, 0, 0.04) !important;
+        }
+        
+        .flow-container {
+            box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.06) !important;
+            border-color: #f1f5f9 !important;
+            background: linear-gradient(to bottom right, #ffffff, #fdfdfe) !important;
+        }
+
+        /* Smooth hover states for action cards */
+        .group:hover, .hover\:bg-gray-50:hover {
+            box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.06) !important;
+            transform: translateY(-1px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Flow Diagram Lines */
+        .flow-line {
+            position: absolute;
+            left: 1.25rem; /* 20px */
+            top: 2rem;
+            bottom: -2rem;
+            width: 2px;
+            background-color: #e2e8f0;
+            z-index: 0;
+        }
+        
+        /* Stop the line at the last item */
+        .flow-container > div:last-child > .flow-line {
+            display: none;
+        }
+
+        .branch-line-h {
+            position: absolute;
+            left: -1rem;
+            top: 50%;
+            width: 1rem;
+            height: 2px;
+            background-color: #e2e8f0;
+        }
+        
+        .branch-line-v {
+            position: absolute;
+            left: 1.25rem;
+            top: 0;
+            bottom: 50%;
+            width: 2px;
+            background-color: #e2e8f0;
+        }
+
+        /* Branching container */
+        .branch-container {
+            position: relative;
+            padding-left: 2.5rem;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            border-left: 2px dashed #cbd5e1;
+            margin-left: 1.25rem;
+        }
+
+        /* Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+    </style>
+</head>
+<body class="antialiased flex h-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-72 bg-ux-sidebar text-white flex-shrink-0 h-full overflow-y-auto hidden md:flex flex-col shadow-xl z-20 relative">
+        <div class="p-6 border-b border-slate-800 sticky top-0 bg-ux-sidebar z-10">
+            <div class="flex items-center gap-2 mb-1">
+                <i class="ph ph-bezier-curve text-2xl text-blue-400"></i>
+                <h1 class="text-xl font-bold tracking-tight">UX Flows</h1>
+            </div>
+            <p class="text-xs text-slate-400">Times Now News Redesign</p>
+        </div>
+        
+        <nav class="p-4 space-y-1 flex-1">
+            <p class="px-3 text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2 mt-4">Primary Flows</p>
+            
+            <a href="#flow-1" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-300 hover:text-white hover:bg-slate-800 transition-colors group active bg-slate-800 text-white">
+                <div class="w-2 h-2 rounded-full bg-blue-500 group-hover:scale-125 transition-transform"></div>
+                1. Core Consumption
+            </a>
+            <a href="#flow-2" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-300 hover:text-white hover:bg-slate-800 transition-colors group">
+                <div class="w-2 h-2 rounded-full bg-purple-500 group-hover:scale-125 transition-transform"></div>
+                2. Personalized News
+            </a>
+            <a href="#flow-3" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-300 hover:text-white hover:bg-slate-800 transition-colors group">
+                <div class="w-2 h-2 rounded-full bg-pink-500 group-hover:scale-125 transition-transform"></div>
+                3. Interactive Media
+            </a>
+            <a href="#flow-4" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-300 hover:text-white hover:bg-slate-800 transition-colors group">
+                <div class="w-2 h-2 rounded-full bg-emerald-500 group-hover:scale-125 transition-transform"></div>
+                4. Newsletter Sub
+            </a>
+            <a href="#flow-5" class="nav-link flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-300 hover:text-white hover:bg-slate-800 transition-colors group">
+                <div class="w-2 h-2 rounded-full bg-amber-500 group-hover:scale-125 transition-transform"></div>
+                5. Navigation Utilities
+            </a>
+        </nav>
+
+        <div class="p-6 border-t border-slate-800 bg-slate-900/50">
+            <h3 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Legend</h3>
+            <div class="space-y-2 text-xs text-slate-300">
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-ux-start"></span> Start / Goal</div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-ux-action"></span> User Action</div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-ux-decision"></span> Decision Point</div>
+                <div class="flex items-center gap-2"><span class="w-3 h-3 rounded bg-ux-system"></span> System / UI Response</div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 h-full overflow-y-auto scroll-smooth relative" id="main-scroll">
+        <!-- Mobile Header -->
+        <header class="md:hidden bg-white border-b border-gray-200 p-4 sticky top-0 z-30 flex justify-between items-center shadow-sm">
+            <div class="flex items-center gap-2">
+                <i class="ph ph-bezier-curve text-2xl text-blue-600"></i>
+                <h1 class="text-lg font-bold text-gray-800">UX Flows</h1>
+            </div>
+            <button id="mobile-menu-btn" class="text-gray-500 p-2 focus:outline-none">
+                <i class="ph ph-list text-2xl"></i>
+            </button>
+        </header>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-ux-sidebar/95 text-white z-40 hidden flex-col transform transition-transform pt-16 px-6">
+            <button id="close-menu-btn" class="absolute top-4 right-4 text-slate-400 p-2">
+                <i class="ph ph-x text-2xl"></i>
+            </button>
+            <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4">Jump to Flow</p>
+            <a href="#flow-1" class="mobile-link text-lg py-3 border-b border-slate-800 block">1. Core Consumption</a>
+            <a href="#flow-2" class="mobile-link text-lg py-3 border-b border-slate-800 block">2. Personalized News</a>
+            <a href="#flow-3" class="mobile-link text-lg py-3 border-b border-slate-800 block">3. Interactive Media</a>
+            <a href="#flow-4" class="mobile-link text-lg py-3 border-b border-slate-800 block">4. Newsletter Sub</a>
+            <a href="#flow-5" class="mobile-link text-lg py-3 border-b border-slate-800 block">5. Navigation Utilities</a>
+        </div>
+
+        <div class="max-w-5xl mx-auto p-6 md:p-12 space-y-32 pb-32">
+            
+            <!-- Intro -->
+            <div class="fade-in-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight mb-4">User Flow Diagrams</h2>
+                <p class="text-lg text-gray-600 max-w-2xl leading-relaxed">
+                    Visualizing the primary user journeys for the redesigned Times Now News homepage. These flows illustrate how different user personas navigate the interface to achieve specific goals.
+                </p>
+            </div>
+
+            <!-- FLOW 1 -->
+            <section id="flow-1" class="scroll-mt-12 fade-in-up delay-100">
+                <div class="mb-8">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-sm font-semibold mb-3">
+                        <i class="ph ph-browsers"></i> Flow 1
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-900 mb-2">Core Content Consumption (The "Browser")</h3>
+                    <div class="grid md:grid-cols-2 gap-4 bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+                        <div>
+                            <span class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">User Persona</span>
+                            <span class="text-gray-800 font-medium">The casual reader seeking a general overview of current events.</span>
+                        </div>
+                        <div>
+                            <span class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Goal</span>
+                            <span class="text-gray-800 font-medium">Catch up on the latest news across various categories without a specific article in mind.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flow-container relative bg-white border border-gray-100 rounded-2xl p-6 md:p-8 shadow-sm">
+                    
+                    <!-- Step: Start -->
+                    <div class="relative pb-8 pl-12 z-10">
+                        <div class="flow-line"></div>
+                        <div class="absolute left-[13px] top-4 w-4 h-4 rounded-full bg-ux-start border-4 border-white shadow ring-1 ring-gray-200 z-10"></div>
+                        <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 w-full md:w-2/3 inline-block">
+                            <div class="flex items-center gap-2 text-ux-start font-bold text-xs uppercase tracking-wide mb-1">
+                                <i class="ph ph-flag-checkered text-lg"></i> Start
+                            </div>
+                            <p class="font-semibold text-gray-800">User lands on Homepage</p>
+                        </div>
+                    </div>
+
+                    <!-- Step: Decision -->
+                    <div class="relative pb-8 pl-12 z-10">
+                        <div class="flow-line"></div>
+                        <div class="absolute left-[13px] top-4 w-4 h-4 rounded-full bg-ux-decision border-4 border-white shadow ring-1 ring-gray-200 z-10"></div>
+                        <div class="bg-amber-50 border border-amber-200 rounded-lg p-4 w-full md:w-2/3 inline-block">
+                            <div class="flex items-center gap-2 text-amber-600 font-bold text-xs uppercase tracking-wide mb-1">
+                                <i class="ph ph-eye text-lg"></i> Scan / Decision
+                            </div>
+                            <p class="font-semibold text-gray-800">Initial Scan of Hero Section</p>
+                        </div>
+
+                        <!-- Branches from Hero Section -->
+                        <div class="branch-container grid md:grid-cols-3 gap-4">
+                            <!-- Branch A -->
+                            <div class="bg-white border border-gray-200 shadow-sm rounded-lg p-4 relative group hover:border-blue-300 transition-colors">
+                                <div class="text-ux-action text-xs font-bold uppercase mb-1">User Action</div>
+                                <p class="text-sm font-semibold mb-3">Clicks 'WATCH LIVE' Button</p>
+                                <div class="border-t border-gray-100 pt-3 mt-auto">
+                                    <div class="text-ux-system text-xs font-bold uppercase mb-1 flex items-center gap-1"><i class="ph ph-monitor-play"></i> System</div>
+                                    <p class="text-sm text-gray-600">Opens Live TV Player / Page</p>
+                                </div>
+                            </div>
+                            <!-- Branch B -->
+                            <div class="bg-white border border-gray-200 shadow-sm rounded-lg p-4 relative group hover:border-blue-300 transition-colors">
+                                <div class="text-ux-action text-xs font-bold uppercase mb-1">User Action</div>
+                                <p class="text-sm font-semibold mb-3">Clicks 'Top Stories' Article</p>
+                                <div class="border-t border-gray-100 pt-3 mt-auto">
+                                    <div class="text-ux-system text-xs font-bold uppercase mb-1 flex items-center gap-1"><i class="ph ph-article"></i> System</div>
+                                    <p class="text-sm text-gray-600">Navigates to Article Detail Page</p>
+                                </div>
+                            </div>
+                            <!-- Branch C -->
+                            <div class="bg-white border border-gray-200 shadow-sm rounded-lg p-4 relative group hover:border-blue-300 transition-colors">
+                                <div class="text-ux-action text-xs font-bold uppercase mb-1">User Action</div>
+                                <p class="text-sm font-semibold mb-2">Interacts with Hero Video Carousel</p>
+                                <i class="ph ph-arrow-down text-gray-400 mb-2 block"></i>
+                                <p class="text-sm font-semibold mb-3">Clicks Play / Snippet</p>
+                                <div class="border-t border-gray-100 pt-3 mt-auto">
+                                    <div class="text-ux-system text-xs font-bold uppercase mb-1 flex items-center gap-1"><i class="ph ph-caret-right"></i> System</div>
+                                    <p class="text-sm text-gray-600">Expands/Plays Video Inline or Navigates</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step: Action (Scrolling Down) -->
+                    <div class="relative pb-8 pl-12 z-10">
+                        <div class="flow-line"></div>
+                        <div class="absolute left-[13px] top-4 w-4 h-4 rounded-full bg-ux-action border-4 border-white shadow ring-1 ring-gray-200 z-10"></div>
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 w-full md:w-2/3 inline-block">
+                            <div class="flex items-center gap-2 text-blue-600 font-bold text-xs uppercase tracking-wide mb-1">
+                                <i class="ph ph-mouse-scroll text-lg"></i> User Action
+                            </div>
+                            <p class="font-semibold text-gray-800">Scrolls Down & Scans Top Headlines List</p>
+                        </div>
+                        
+                        <div class="branch-container flex flex-col gap-3">
+                            <div class="bg-white border border-gray-200 rounded p-3 text-sm shadow-sm flex items-center gap-3">
+                                <i class="ph ph-arrow-elbow-down-right text-gray-400"></i>
+                                <div><span class="font-bold text-ux-action">Clicks a Headline</span> &rarr; <span class="text-gray-600">Navigates to Article Page</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step: Action (Category Exploration) -->
+                    <div class="relative pb-8 pl-12 z-10">
+                        <div class="flow-line"></div>
+                        <div class="absolute left-[13px] top-4 w-4 h-4 rounded-full bg-ux-action border-4 border-white shadow ring-1 ring-gray-200 z-10"></div>
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 w-full md:w-2/3 inline-block">
+                            <div class="flex items-center gap-2 text-blue-600 font-bold text-xs uppercase tracking-wide mb-1">
+                                <i class="ph ph-squares-four text-lg"></i> User Action
+                            </div>
+                            <p class="font-semibold text-gray-800">Continues Scrolling to Category Modules (e.g., 'Zoom / Lifestyle')</p>
+                        </div>
+                        
+                        <div class="branch-container flex flex-col gap-3">
+                            <div class="bg-white border border-gray-200 rounded p-3 text-sm shadow-sm flex items-center gap-3">
+                                <i class="ph ph-arrow-elbow-down-right text-gray-400"></i>
+                                <div><span class="font-bold text-ux-action">Clicks Article (e.g., Jacqueline Fernandes)</span> &rarr; <span class="text-gray-600">Navigates to Entertainment Article</span></div>
+                            </div>
+                            <div class="bg-white border border-gray-200 rounded p-3 text-sm shadow-sm flex items-center gap-3">
+                                <i class="ph ph-arrow-elbow-down-right text-gray-400"></i>
+                                <div><span class="font-bold text-ux-action">Clicks 'Load More'</span> &rarr; <span class="text-gray-600">Loads additional articles inline</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step: Deep Dive & Further Categories -->
+                    <div class="relative pb-8 pl-12 z-10">
+                        <div class="flow-line"></div>
+                        <div class="absolute left-[13px] top-4 w-4 h-4 rounded-full bg-ux-action border-4 border-white shadow ring-1 ring-gray-200 z-10"></div>
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 w-full md:w-2/3 inline-block">
+                            <div class="flex items-center gap-2 text-blue-600 font-bold text-xs uppercase tracking-wide mb-1">
+                                <i class="ph ph-book-open text-lg"></i> User Action
+                            </div>
+                            <p class="font-semibold text-gray-800">Scrolls to Deep Dive / Specific Category Grids (The Sunday Read, Business, Tech)</p>
+                        </div>
+
+                        <div class="branch-container flex flex-col gap-3">
+                            <div class="bg-white border border-gray-200 rounded p-3 text-sm shadow-sm flex items-center gap-3">
+                                <i class="ph ph-arrow-elbow-down-right text-gray-400"></i>
+                                <div><span class="font-bold text-ux-action">Considers Long-form & Clicks</span> &rarr; <span class="text-gray-600">Navigates to Long-form Article Page</span></div>
+                            </div>
+                            <div class="bg-white border border-gray-200 rounded p-3 text-sm shadow-sm flex items-center gap-3">
+                                <i class="ph ph-arrow-elbow-down-right text-gray-400"></i>
+                                <div><span class="font-bold text-ux-action">Clicks Category Tab (e.g., 'Business')</span> &rarr; <span class="text-gray-600">Views Category Headlines</span> &rarr; <span class="font-bold text-ux-action">Clicks Article</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step: End -->
+                    <div class="relative pl-12 z-10">
+                        <div class="flow-line"></div>
+                        <div class="absolute left-[13px] top-4 w-4 h-4 rounded-full bg-ux-end border-4 border-white shadow ring-1 ring-gray-200 z-10"></div>
+                        <div class="bg-gray-100 border border-gray-300 rounded-lg p-4 inline-block">
+                            <div class="flex items-center gap-2 text-gray-600 font-bold text-xs uppercase tracking-wide mb-1">
+                                <i class="ph ph-check-circle text-lg"></i> End State
+                            </div>
+                            <p class="font-semibold text-gray-800">Reading chosen article / Watching video</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- FLOW 2 -->
+            <section id="flow-2" class="scroll-mt-12 fade-in-up">
+                <div class="mb-8">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 text-purple-700 text-sm font-semibold mb-3">
+                        <i class="ph ph-user-circle-gear"></i> Flow 2
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-900 mb-2">The Personalized News Flow (Morning Edition)</h3>
+                    <div class="grid md:grid-cols-2 gap-4 bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+                        <div>
+                            <span class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">User Persona</span>
+                            <span class="text-gray-800 font-medium">The habitual reader who wants control over the news they see first.</span>
+                        </div>
+                        <div>
+                            <span class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Goal</span>
+                            <span class="text-gray-800 font-medium">Create a customized news feed tailored to specific interests.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flow-container relative bg-white border border-gray-100 rounded-2xl p-6 md:p-8 shadow-sm">
+                    <!-- Flow steps layout similar to above but tailored for the personalization modal -->
+                    <div class="relative pb-8 pl-12">
+                        <div class="flow-line"></div>
+                        <div class="absolute left-[13px] top-4 w-4 h-4 rounded-full bg-ux-start border-4 border-white shadow ring-1 ring-gray-200"></div>
+                        <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 inline-block">
+                            <div class="text-ux-start font-bold text-xs uppercase tracking-wide mb-1">Start</div>
+                            <p class="font-semibold text-gray-800">Lands on Homepage & Scrolls to 'Missed Something? / Morning Edition'</p>
+                        </div>
+                    </div>
+
+                    <div class="relative pb-8 pl-12">
+                        <div class="flow-line"></div>
+                        <div class="absolute left-[13px] top-4 w-4 h-4 rounded-full bg-ux-decision border-4 border-white shadow ring-1 ring-gray-200"></div>
+                        <div class="bg-amber-50 border border-amber-200 rounded-lg p-4 inline-block">
+                            <div class="text-amber-600 font-bold text-xs uppercase tracking-wide mb-1">Decision</div>
+                            <p class="font-semibold text-gray-800">Reads Value Proposition</p>
+                        </div>
+                        
+                        <div class="branch-container grid md:grid-cols-2 gap-4">
+                            <div class="bg-white border-2 border-blue-200 rounded-lg p-4">
+                                <span class="bg-blue-100 text-blue-700 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">Primary Path</span>
+                                <p class="text-sm font-semibold mt-2 mb-2">Clicks 'Build your own "Morning Edition"'</p>
+                                <p class="text-sm text-gray-500"><i class="ph ph-arrow-right inline"></i> Opens Personalization Modal/Page</p>
+                            </div>
+                            <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 opacity-70">
+                                <span class="bg-gray-200 text-gray-600 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wider">Alternative</span>
+                                <p class="text-sm font-semibold mt-2 mb-2">Ignores Section</p>
+                                <p class="text-sm text-gray-500"><i class="ph ph-arrow-right inline"></i> Continues Scrolling</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modal Sequence Container -->
+                    <div class="relative pb-8 pl-12">
+                        <div class="flow-line"></div>
+                        <div class="absolute left-[11px] top-4 w-5 h-5 rounded bg-ux-system flex items-center justify-center border-2 border-white shadow ring-1 ring-gray-200">
+                             <i class="ph ph-gear text-white text-[10px]"></i>
+                        </div>
+                        
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-5 w-full md:w-3/4">
+                            <div class="flex items-center gap-2 text-emerald-700 font-bold text-xs uppercase tracking-wide mb-3">
+                                <i class="ph ph-magic-wand text-lg"></i> Personalization Process (System & User)
+                            </div>
+                            
+                            <!-- Sub-steps inside the modal -->
+                            <div class="space-y-3 relative before:absolute before:inset-y-0 before:left-2.5 before:w-0.5 before:bg-emerald-200 pl-8">
+                                <div class="relative">
+                                    <div class="absolute -left-[27px] top-1.5 w-2 h-2 rounded-full bg-emerald-500 ring-4 ring-emerald-50"></div>
+                                    <p class="text-sm"><span class="font-semibold text-emerald-800">System Prompts:</span> Select Topics of Interest</p>
+                                    <p class="text-sm text-blue-600 mt-1"><i class="ph ph-arrow-bend-down-right"></i> User Selects (e.g., Tech, Business)</p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute -left-[27px] top-1.5 w-2 h-2 rounded-full bg-emerald-500 ring-4 ring-emerald-50"></div>
+                                    <p class="text-sm"><span class="font-semibold text-emerald-800">System Prompts:</span> Select Preferred Formats (Video, Text)</p>
+                                    <p class="text-sm text-blue-600 mt-1"><i class="ph ph-arrow-bend-down-right"></i> User Selects Preferences</p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute -left-[27px] top-1.5 w-2 h-2 rounded-full bg-emerald-500 ring-4 ring-emerald-50"></div>
+                                    <p class="text-sm"><span class="font-semibold text-emerald-800">System Prompts:</span> Set Notification Preferences</p>
+                                    <p class="text-sm text-blue-600 mt-1"><i class="ph ph-arrow-bend-down-right"></i> User Sets & Clicks 'Save/Create'</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-12">
+                        <div class="absolute left-[13px] top-4 w-4 h-4 rounded-full bg-ux-end border-4 border-white shadow ring-1 ring-gray-200"></div>
+                        <div class="bg-gray-100 border border-gray-300 rounded-lg p-4 inline-block">
+                            <div class="text-gray-600 font-bold text-xs uppercase tracking-wide mb-1">End State</div>
+                            <p class="font-semibold text-gray-800">System generates feed. User redirected to Dashboard/Updated Homepage to consume personalized content.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FLOW 3 -->
+            <section id="flow-3" class="scroll-mt-12 fade-in-up">
+                <div class="mb-8">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-100 text-pink-700 text-sm font-semibold mb-3">
+                        <i class="ph ph-play-circle"></i> Flow 3
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-900 mb-2">Interactive / Multimedia Flow</h3>
+                    <div class="grid md:grid-cols-2 gap-4 bg-white p-5 rounded-xl border border-gray-200 shadow-sm">
+                        <div>
+                            <span class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">User Persona</span>
+                            <span class="text-gray-800 font-medium">Visual learner or user looking for engaging, dynamic content.</span>
+                        </div>
+                        <div>
+                            <span class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Goal</span>
+                            <span class="text-gray-800 font-medium">Engage with video content, live debates, and interactive features.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flow-container relative bg-white border border-gray-100 rounded-2xl p-6 md:p-8 shadow-sm">
+                     <div class="relative pb-8 pl-12">
+                        <div class="flow-line"></div>
+                        <div class="absolute left-[13px] top-4 w-4 h-4 rounded-full bg-ux-start border-4 border-white shadow ring-1 ring-gray-200"></div>
+                        <div class="bg-gray-50 border border-gray-200 rounded-lg p-3 inline-block">
+                            <p class="font-semibold text-gray-800 text-sm">Lands on Homepage & Scans for Multimedia Elements</p>
+                        </div>
+                    </div>
+
+                    <!-- Side-by-side interactive paths -->
+                    <div class="relative pb-8 pl-12">
+                        <div class="flow-line"></div>
+                        <div class="absolute left-[13px] top-4 w-4 h-4 rounded-full bg-ux-decision border-4 border-white shadow ring-1 ring-gray-200"></div>
+                        
+                        <div class="grid md:grid-cols-3 gap-6 mt-2">
+                            <!-- Path 1: Top Video -->
+                            <div class="bg-white border-t-4 border-pink-400 shadow-md rounded-b-lg p-5">
+                                <h4 class="font-bold text-gray-800 mb-4 flex items-center gap-2"><i class="ph ph-monitor-play text-pink-500"></i> Top Video</h4>
+                                <ul class="space-y-4 relative before:absolute before:inset-y-0 before:left-2 before:w-0.5 before:bg-gray-100 pl-6">
+                                    <li class="relative text-sm text-gray-600">
+                                        <div class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-blue-400 ring-2 ring-white"></div>
+                                        Clicks Live TV &rarr; Opens Broadcast
+                                    </li>
+                                    <li class="relative text-sm text-gray-600">
+                                        <div class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-blue-400 ring-2 ring-white"></div>
+                                        Interacts with Carousel &rarr; Plays Clips
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Path 2: Debate Studio -->
+                            <div class="bg-white border-t-4 border-indigo-400 shadow-md rounded-b-lg p-5">
+                                <h4 class="font-bold text-gray-800 mb-4 flex items-center gap-2"><i class="ph ph-users-three text-indigo-500"></i> Debate Studio</h4>
+                                <ul class="space-y-4 relative before:absolute before:inset-y-0 before:left-2 before:w-0.5 before:bg-gray-100 pl-6">
+                                    <li class="relative text-sm text-gray-600">
+                                        <div class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-blue-400 ring-2 ring-white"></div>
+                                        Scrolls & Explores Debates
+                                    </li>
+                                    <li class="relative text-sm text-gray-600">
+                                        <div class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-blue-400 ring-2 ring-white"></div>
+                                        Clicks Thumbnail (e.g., 'Arnab')
+                                    </li>
+                                    <li class="relative text-sm text-gray-600">
+                                        <div class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-white"></div>
+                                        Navigates to Video Player Page
+                                    </li>
+                                    <li class="relative text-sm text-gray-600">
+                                        <div class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-blue-400 ring-2 ring-white"></div>
+                                        <span class="font-semibold block mb-1">In-Page Engagement:</span>
+                                        - Watches Video<br>
+                                        - Checks Live Chat<br>
+                                        - Shares on Social
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Path 3: Fun & Leisure -->
+                            <div class="bg-white border-t-4 border-amber-400 shadow-md rounded-b-lg p-5">
+                                <h4 class="font-bold text-gray-800 mb-4 flex items-center gap-2"><i class="ph ph-game-controller text-amber-500"></i> Fun & Leisure</h4>
+                                <ul class="space-y-4 relative before:absolute before:inset-y-0 before:left-2 before:w-0.5 before:bg-gray-100 pl-6">
+                                    <li class="relative text-sm text-gray-600">
+                                        <div class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-blue-400 ring-2 ring-white"></div>
+                                        Scrolls to Section
+                                    </li>
+                                    <li class="relative text-sm text-gray-600">
+                                        <div class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-blue-400 ring-2 ring-white"></div>
+                                        Clicks 'Today's Crossword' &rarr; Opens Interactive Game
+                                    </li>
+                                    <li class="relative text-sm text-gray-600">
+                                        <div class="absolute -left-[29px] top-1.5 w-2.5 h-2.5 rounded-full bg-blue-400 ring-2 ring-white"></div>
+                                        Views 'Shayari of the Day' &rarr; Reads Snippet
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-12">
+                        <div class="absolute left-[13px] top-4 w-4 h-4 rounded-full bg-ux-end border-4 border-white shadow ring-1 ring-gray-200"></div>
+                        <div class="bg-gray-100 border border-gray-300 rounded-lg p-3 inline-block">
+                            <p class="font-semibold text-gray-800 text-sm">End: Engaged with Media / Game</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FLOW 4 -->
+            <section id="flow-4" class="scroll-mt-12 fade-in-up">
+                <div class="mb-8">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-sm font-semibold mb-3">
+                        <i class="ph ph-envelope-simple"></i> Flow 4
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-900 mb-2">The Newsletter Subscription</h3>
+                </div>
+
+                <div class="flow-container relative bg-white border border-gray-100 rounded-2xl p-6 md:p-8 shadow-sm">
+                    <div class="relative pb-8 pl-12">
+                        <div class="flow-line"></div>
+                        <div class="absolute left-[13px] top-4 w-4 h-4 rounded-full bg-ux-start border-4 border-white shadow ring-1 ring-gray-200"></div>
+                        <p class="font-semibold text-gray-800 text-sm mt-3">Browsing Homepage &rarr; Reaches bottom 'Stay Ahead of the Curve'</p>
+                    </div>
+
+                    <div class="relative pb-8 pl-12">
+                        <div class="flow-line"></div>
+                        <div class="absolute left-[13px] top-4 w-4 h-4 rounded-full bg-ux-action border-4 border-white shadow ring-1 ring-gray-200"></div>
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 inline-block w-full md:w-1/2">
+                            <p class="font-semibold text-gray-800">Interacts with Subscription Form</p>
+                            <p class="text-sm text-gray-600 mt-1">Enters email address and clicks 'Subscribe'</p>
+                        </div>
+                    </div>
+
+                    <!-- Validation Branch -->
+                    <div class="relative pb-8 pl-12">
+                        <div class="flow-line"></div>
+                        <div class="absolute left-[11px] top-4 w-5 h-5 rounded bg-ux-system flex items-center justify-center border-2 border-white shadow ring-1 ring-gray-200">
+                             <i class="ph ph-gear text-white text-[10px]"></i>
+                        </div>
+                        <div class="bg-gray-50 border border-gray-200 rounded-lg p-2 inline-block mb-3">
+                            <p class="font-semibold text-gray-800 text-sm px-2">System Validation</p>
+                        </div>
+                        
+                        <div class="flex flex-col md:flex-row gap-4 ml-4">
+                            <div class="bg-green-50 border border-green-200 rounded p-4 flex-1">
+                                <div class="text-green-700 text-xs font-bold uppercase mb-1">Success</div>
+                                <p class="text-sm text-gray-800">Displays Success Message ('Thanks for subscribing!')</p>
+                            </div>
+                            <div class="bg-red-50 border border-red-200 rounded p-4 flex-1 relative">
+                                <div class="text-red-700 text-xs font-bold uppercase mb-1">Error (Invalid Email)</div>
+                                <p class="text-sm text-gray-800">Displays Error Message ('Please enter a valid email')</p>
+                                <div class="mt-2 pt-2 border-t border-red-100 text-xs text-blue-600 font-semibold">
+                                    <i class="ph ph-arrow-u-up-left"></i> User corrects email & loops back
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-12">
+                        <div class="absolute left-[13px] top-4 w-4 h-4 rounded-full bg-ux-end border-4 border-white shadow ring-1 ring-gray-200"></div>
+                        <p class="font-semibold text-gray-800 text-sm mt-3">End: Successfully Subscribed</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FLOW 5 -->
+            <section id="flow-5" class="scroll-mt-12 fade-in-up">
+                <div class="mb-8">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-700 text-sm font-semibold mb-3">
+                        <i class="ph ph-navigation-arrow"></i> Flow 5
+                    </div>
+                    <h3 class="text-3xl font-bold text-gray-900 mb-2">Navigation & Utility Flow</h3>
+                    <p class="text-gray-600">Quickly navigating to specific sections or searching for topics via the Header.</p>
+                </div>
+
+                <div class="flow-container relative bg-white border border-gray-100 rounded-2xl p-6 md:p-8 shadow-sm">
+                    <div class="relative pb-8 pl-12">
+                        <div class="flow-line"></div>
+                        <div class="absolute left-[13px] top-4 w-4 h-4 rounded-full bg-ux-start border-4 border-white shadow ring-1 ring-gray-200"></div>
+                        <p class="font-semibold text-gray-800 text-sm mt-3">Lands on Homepage &rarr; Interacts with Top Navigation Bar</p>
+                    </div>
+
+                    <div class="relative pb-8 pl-12">
+                        <div class="flow-line"></div>
+                        <div class="absolute left-[13px] top-4 w-4 h-4 rounded-full bg-ux-action border-4 border-white shadow ring-1 ring-gray-200"></div>
+                        
+                        <div class="grid md:grid-cols-3 gap-4 mt-2">
+                            <!-- Main Menu -->
+                            <div class="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition-colors">
+                                <div class="text-gray-400 mb-2"><i class="ph ph-list text-2xl"></i></div>
+                                <h4 class="font-bold text-sm text-gray-800 mb-1">Main Menu (Hamburger)</h4>
+                                <p class="text-xs text-gray-600 mb-2">Opens Full Site Menu Drawer</p>
+                                <p class="text-xs text-blue-600"><i class="ph ph-arrow-right"></i> Selects Category (e.g. Education) &rarr; Navigates to page</p>
+                            </div>
+                            <!-- Quick Links -->
+                            <div class="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition-colors">
+                                <div class="text-gray-400 mb-2"><i class="ph ph-link text-2xl"></i></div>
+                                <h4 class="font-bold text-sm text-gray-800 mb-1">Header Quick Links</h4>
+                                <p class="text-xs text-gray-600 mb-2">Clicks TV, LATEST, INDIA, etc.</p>
+                                <p class="text-xs text-blue-600"><i class="ph ph-arrow-right"></i> Navigates directly to Category Page</p>
+                            </div>
+                            <!-- Search -->
+                            <div class="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition-colors">
+                                <div class="text-gray-400 mb-2"><i class="ph ph-magnifying-glass text-2xl"></i></div>
+                                <h4 class="font-bold text-sm text-gray-800 mb-1">Search Function</h4>
+                                <p class="text-xs text-gray-600 mb-2">Opens Search Bar &rarr; Types Query &rarr; Hits Enter</p>
+                                <p class="text-xs text-blue-600"><i class="ph ph-arrow-right"></i> Navigates to Search Results Page</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-12">
+                        <div class="absolute left-[13px] top-4 w-4 h-4 rounded-full bg-ux-end border-4 border-white shadow ring-1 ring-gray-200"></div>
+                        <p class="font-semibold text-gray-800 text-sm mt-3">End: Browsing specific category or search results.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const closeBtn = document.getElementById('close-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function toggleMenu() {
+                mobileMenu.classList.toggle('hidden');
+                mobileMenu.classList.toggle('flex');
+            }
+
+            mobileBtn.addEventListener('click', toggleMenu);
+            closeBtn.addEventListener('click', toggleMenu);
+            
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', toggleMenu);
+            });
+
+            // Active State for Sidebar Navigation based on scroll position
+            const mainScroll = document.getElementById('main-scroll');
+            const sections = document.querySelectorAll('section[id^="flow-"]');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            mainScroll.addEventListener('scroll', () => {
+                let current = '';
+                const scrollY = mainScroll.scrollTop;
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    // Add buffer for better trigger
+                    if (scrollY >= (sectionTop - 200)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('bg-slate-800', 'text-white');
+                    link.classList.add('text-slate-300');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('bg-slate-800', 'text-white');
+                        link.classList.remove('text-slate-300');
+                    }
+                });
+            });
+            
+            // Trigger scroll event once to set initial state
+            mainScroll.dispatchEvent(new Event('scroll'));
+        });
+    </script>
+</body>
+</html>
